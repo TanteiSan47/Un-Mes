@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un Mes 🌷</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffcce6;
+  font-family:monospace;
+  overflow:hidden;
+  text-align:center;
+  image-rendering:pixelated;
+  color:#2b1d0e;
+  transition:background 2s ease;
+}
+
+/* Sakura sky */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(#ffb6d9,#ffddee);
+  z-index:-2;
+}
+
+/* Falling petals */
+.petalFall{
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#ff99cc;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-10vh) rotate(0deg);}
+  to{ transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Slides */
+.slide{
+  display:none;
+  font-size:26px;
+  padding:50px;
+  line-height:1.9;
+  max-width:900px;
+  margin:auto;
+}
+
+button{
+  font-size:24px;
+  padding:18px 40px;
+  margin:20px;
+  border:none;
+  cursor:pointer;
+  background:#7c4f2a;
+  color:white;
+}
+
+/* Start screen */
+#startScreen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+#dirtBlock{
+  width:220px;
+  height:220px;
+  background:linear-gradient(#7c4f2a 50%, #3c7c2a 50%);
+  border:8px solid #5a351a;
+  cursor:pointer;
+  font-size:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* Flower */
+#flowerContainer{
+  position:relative;
+  width:260px;
+  height:360px;
+  margin:40px auto;
+}
+
+#seed{
+  width:30px;
+  height:30px;
+  background:#5c3b1e;
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+}
+
+#stem{
+  width:26px;
+  height:210px;
+  background:#3fa34d;
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+}
+
+#tulip{
+  position:absolute;
+  bottom:240px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+}
+
+.petal{
+  position:absolute;
+  width:70px;
+  height:100px;
+}
+
+.petal.left{
+  left:-60px;
+  top:50px;
+  background:#ff85b5;
+}
+
+.petal.center{
+  left:-35px;
+  top:0;
+  width:90px;
+  height:110px;
+  background:#ff4d94;
+}
+
+.petal.right{
+  left:60px;
+  top:50px;
+  background:#ff85b5;
+}
+
+/* Hearts */
+.hearts{
+  font-size:110px;
+  animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+  from{ transform:rotate(0deg);}
+  to{ transform:rotate(360deg);}
+}
+
+/* Sunset */
+.sunset{
+  background:linear-gradient(#ff9966,#ff5e62);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="startScreen">
+  <div id="dirtBlock">Romper Bloque</div>
+</div>
+
+<div id="content" style="display:none;">
+
+<div class="slide">
+No sé si recuerdas el día exacto…
+pero hace aproximadamente un mes, en DC,
+dijiste que me querías.
+
+Tal vez no fue una fecha exacta,
+pero para mí fue un momento
+que nunca olvidé.
+</div>
+
+<div class="slide">
+Tal vez no respondí como debía.
+Tal vez me tomó por sorpresa.
+
+Pero lo que sentí fue real.
+Solo necesitaba entenderlo,
+porque lo que estaba empezando
+no era algo pequeño.
+</div>
+
+<div class="slide">
+Desde ese día algo cambió en mí.
+
+Te convertiste en alguien
+que no puedo explicar fácilmente.
+Alguien que ocupa mis pensamientos,
+mis planes,
+mi tranquilidad.
+</div>
+
+<div class="slide">
+Y sabes una cosa…
+
+No puedo imaginar un mundo
+donde no estés tú.
+
+No porque dependa de ti,
+sino porque mi mundo
+simplemente se siente mejor contigo.
+</div>
+
+<div class="slide">
+Aunque ya no jugamos Minecraft
+tanto como antes,
+nunca olvido que fue ese mundo de bloques
+el que nos unió.
+
+Entre tierra, construcciones simples
+y risas inesperadas,
+empezó algo que hoy significa mucho más.
+</div>
+
+<div class="slide">
+Fue curioso…
+cómo algo tan simple como un juego
+conectó dos mundos reales.
+
+Y aunque el tiempo pase,
+nunca olvidaré que ahí comenzó todo.
+</div>
+
+<div class="slide">
+Como una pequeña semilla…
+</div>
+
+<div class="slide">
+Que ahora florece con intención.
+</div>
+
+<div class="slide" id="flowerSlide">
+<div id="flowerContainer">
+  <div id="seed"></div>
+  <div id="stem"></div>
+  <div id="tulip">
+    <div class="petal left"></div>
+    <div class="petal center"></div>
+    <div class="petal right"></div>
+  </div>
+</div>
+</div>
+
+<div class="slide">
+Entonces…
+
+¿Te gustaría seguir construyendo esto conmigo?
+</div>
+
+<div class="slide" id="choiceSlide">
+<button id="yesBtn">Sí 💗</button>
+<button id="noBtn">No</button>
+</div>
+
+<div class="slide" id="yesSlide">
+<div style="font-size:26px; line-height:2;">
+Entonces construyamos algo real.
+
+No algo apresurado.
+No algo impulsivo.
+Sino algo que crezca con el tiempo,
+con conversaciones honestas,
+con risas,
+con paciencia,
+y con la tranquilidad de saber
+que estamos eligiendo esto juntos.
+
+No quiero algo perfecto.
+Quiero algo auténtico.
+Quiero seguir descubriéndote,
+seguir aprendiendo contigo,
+seguir construyendo,
+bloque por bloque,
+pero esta vez sabiendo
+que ambos estamos mirando hacia el mismo lugar.
+
+Y si tú también quieres eso…
+entonces sí,
+sigamos escribiendo esta historia.
+</div>
+<div class="hearts">💗💗</div>
+</div>
+
+</div>
+
+<button id="nextBtn" style="display:none;">Siguiente</button>
+
+<script>
+const slides=document.querySelectorAll(".slide");
+const nextBtn=document.getElementById("nextBtn");
+const startScreen=document.getElementById("startScreen");
+const content=document.getElementById("content");
+const dirtBlock=document.getElementById("dirtBlock");
+const music=document.getElementById("bgMusic");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+
+let current=0;
+let noClicks=0;
+
+/* Petals */
+for(let i=0;i<25;i++){
+  const petal=document.createElement("div");
+  petal.className="petalFall";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(petal);
+}
+
+/* Start */
+dirtBlock.onclick=()=>{
+  music.play();
+  startScreen.style.display="none";
+  content.style.display="block";
+  nextBtn.style.display="inline-block";
+  slides[current].style.display="block";
+};
+
+/* Next */
+nextBtn.onclick=()=>{
+  slides[current].style.display="none";
+  current++;
+  slides[current].style.display="block";
+
+  if(slides[current].id==="flowerSlide"){
+    bloomFlower();
+  }
+
+  if(slides[current].id==="choiceSlide"){
+    nextBtn.style.display="none";
+  }
+};
+
+/* Bloom with pause */
+function bloomFlower(){
+  nextBtn.disabled=true;
+  nextBtn.style.opacity="0.5";
+
+  document.getElementById("seed").style.display="block";
+  setTimeout(()=>{document.getElementById("stem").style.display="block";},800);
+  setTimeout(()=>{document.getElementById("tulip").style.display="block";},1600);
+
+  setTimeout(()=>{
+    nextBtn.disabled=false;
+    nextBtn.style.opacity="1";
+  },4000);
+}
+
+/* YES */
+yesBtn.onclick=()=>{
+  document.body.classList.add("sunset");
+  slides[current].style.display="none";
+  document.getElementById("yesSlide").style.display="block";
+};
+
+/* NO */
+noBtn.onclick=()=>{
+  noClicks++;
+  if(noClicks<24){
+    noBtn.style.position="absolute";
+    noBtn.style.top=Math.random()*80+"%";
+    noBtn.style.left=Math.random()*80+"%";
+  }else{
+    noBtn.innerText="El 'No' no existe en esta línea temporal 🤨";
+  }
+};
+</script>
+
+</body>
+</html>
